@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Love Meter 💖</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            text-align: center;
+            padding-top: 80px;
+            color: white;
+        }
+        input {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 8px;
+            border: none;
+            width: 220px;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            background: #ff004f;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #hasil {
+            margin-top: 30px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>💘 Love Meter 💘</h1>
+<p>Ukur seberapa besar rasa sayang 💑</p>
+
+<input type="text" id="nama1" placeholder="Nama kamu"><br>
+<input type="text" id="nama2" placeholder="Nama pacar"><br>
+
+<button onclick="cekSayang()">Cek Sekarang</button>
+
+<div id="hasil"></div>
+
+<script>
+function cekSayang() {
+    let nama1 = document.getElementById("nama1").value;
+    let nama2 = document.getElementById("nama2").value;
+
+    if(nama1 === "" || nama2 === ""){
+        alert("Isi dulu nama kalian ❤️");
+        return;
+    }
+
+    let persen = Math.floor(Math.random() * 41) + 60; // 60–100%
+
+    document.getElementById("hasil").innerHTML =
+        `💖 ${nama1} & ${nama2}<br>
+         Tingkat rasa sayang: <br>
+         ❤️ ${persen}% ❤️`;
+}
+</script>
+
+</body>
+</html>
